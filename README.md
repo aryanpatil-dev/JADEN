@@ -13,6 +13,16 @@ JADEN is a zero-install, offline AI workspace designed to run directly from a US
   - Deep Think toggle, token/s (`tok/s`) speed readout, image staging support (requires `mmproj`), and quick-start presets (Code Assistant, Deep Math & Logic, Study Architect)
 - **Safe Eject Lifecycle**: `jaden.bat` handles clean shutdown of `llama-server.exe` (and automatically terminates the storage sidecar) before you unplug your USB drive.
 
+## Screenshots
+
+### Web Interface (Dark Mode & Sidebar)
+![JADEN Web Interface with Sidebar](Interface_dark_mode.png)
+![JADEN Web Interface Focused View](Dark_mode.png)
+
+### Portable Launcher (`jaden.bat`)
+![JADEN Booting Weights](Command%20Interface.png)
+![JADEN Active Core & Safe Eject](Running%20cmd%20screen.png)
+
 ## Project Structure
 
 ```text
