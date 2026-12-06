@@ -1,0 +1,16 @@
+# Large GGUF model weights (must be downloaded separately)
+models/*.gguf
+
+# Upstream llama.cpp runtime binaries
+runtime/*.exe
+runtime/*.dll
+
+# Local chat history and server logs
+data/conversations/*.json
+data/conversations/*.part
+data/*.log
+
+# OS / drive artifacts
+System Volume Information/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+{
+  "assistant_name": "JADEN",
+  "model_file": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+  "host": "127.0.0.1",
+  "port": 8080,
+  "threads": 4,
+  "context_size": 2048,
+  "gpu_layers": 0
+}

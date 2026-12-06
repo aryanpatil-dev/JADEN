@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JADEN // Portable Neural Core</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("jaden_theme_v1")||"dark"}catch{}</script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="scrim" id="scrim"></div>
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="mini-orb" id="coreEmblem"></div>
+          <span class="brand-name">JADEN</span>
+        </div>
+        <div class="top-actions">
+        <button class="icon-btn" id="collapseSidebarBtn" title="Collapse sidebar (Ctrl+B)" aria-label="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <line x1="9" y1="4" x2="9" y2="20"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="searchToggleBtn" title="Search chats" aria-label="Search chats">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+        </div>
+      </div>
+
+      <div id="searchWrap" class="collapse" inert>
+        <div class="collapse-inner">
+          <div class="search-wrap">
+            <input type="text" id="chatSearchInput" placeholder="Filter conversations..." />
+          </div>
+        </div>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <span class="plus-circle">+</span>
+        <span>New Chat</span>
+      </button>
+
+      <div class="quick-row">
+        <button class="chip feature-trigger" data-preset="code" title="Code Lab" aria-label="Code Lab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        </button>
+        <button class="chip feature-trigger" data-preset="math" title="Deep Reasoning" aria-label="Deep Reasoning">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M4 15l4-8 4 6 4-9 4 11"></path></svg>
+        </button>
+        <button class="chip feature-trigger" data-preset="study" title="Study Notes" aria-label="Study Notes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="13" y2="13"></line></svg>
+        </button>
+        <button class="chip" id="sidebarAttachBtn" title="Vision Input" aria-label="Vision Input">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="chats-section">
+        <div class="chats-head">
+          <span class="nav-label">CHATS</span>
+          <div class="store-state" id="storeState" title="Checking storage..."><i></i><span>Checking storage...</span></div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <button class="foot-btn" id="importChatBtn" title="Import chat JSON">Import</button>
+        <button class="foot-btn" id="exportChatBtn" title="Export current chat as JSON">Export</button>
+        <button class="foot-btn danger" id="clearAllBtn" title="Delete all chats">Purge</button>
+        <input type="file" id="importFileInput" accept=".json" class="hidden" />
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="main-stage" id="mainStage">
+      <div class="aurora-glow"></div>
+
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="toggleSidebarBtn" aria-label="Toggle Menu">☰</button>
+          <div class="model-pill" id="serverStatus">
+            <span class="status-dot"></span>
+            <span id="modelBadge">Qwen3.5-4B</span>
+            <span class="status-tag" id="statusText">Linking...</span>
+          </div>
+        </div>
+
+        <nav class="topbar-right">
+          <button class="top-link" id="toggleParamsBtn">Tuning</button>
+          <button class="top-link" id="clearCurrentBtn">Clear Chat</button>
+          <button class="top-link" id="themeToggleBtn">Light Mode</button>
+          <div class="user-avatar" title="JADEN Local Operator">J</div>
+        </nav>
+      </header>
+
+      <!-- Collapsible Tuning Drawer -->
+      <div class="collapse" id="paramsCollapse" inert>
+        <div class="collapse-inner">
+      <section class="params-drawer" id="paramsDrawer">
+        <div class="param-grid">
+          <div class="param-item">
+            <label for="tempInput">Temperature <strong id="tempVal">0.7</strong></label>
+            <input type="range" id="tempInput" min="0" max="1.5" step="0.05" value="0.7" />
+          </div>
+          <div class="param-item">
+            <label for="topPInput">Top-P <strong id="topPVal">0.9</strong></label>
+            <input type="range" id="topPInput" min="0.1" max="1.0" step="0.05" value="0.9" />
+          </div>
+          <div class="param-item">
+            <label for="maxTokInput">Max Tokens <strong id="maxTokVal">1024</strong></label>
+            <input type="range" id="maxTokInput" min="128" max="2048" step="128" value="1024" />
+          </div>
+          <div class="param-item toggle-item">
+            <label for="liteInput">Lite mode <span class="hint">fewer effects, less CPU</span></label>
+            <input type="checkbox" id="liteInput" />
+          </div>
+        </div>
+        <div class="sys-row">
+          <label for="sysPromptInput">System Directive</label>
+          <input
+            type="text"
+            id="sysPromptInput"
+            value="You are JADEN, a fast, precise offline AI assistant running locally from portable USB hardware. Be concise, clear, and helpful."
+          />
+        </div>
+      </section>
+        </div>
+      </div>
+
+      <!-- Scrollable Viewport -->
+      <div class="viewport" id="chatViewport">
+        <!-- Hero Welcome State -->
+        <div class="welcome-hero" id="emptyState">
+          <div class="hero-orb">
+            <div class="orb-swirl"></div>
+            <div class="orb-specular"></div>
+          </div>
+          <div class="welcome-kicker">WELCOME BACK</div>
+          <h1>Bring your ideas to life today</h1>
+        </div>
+
+        <!-- Active Chat Thread -->
+        <div class="messages-container hidden" id="messagesContainer"></div>
+
+        <!-- Unified Prompt Composer (Centers in Welcome, Docks to Bottom in Chat) -->
+        <div class="composer-dock" id="composerDock">
+          <button type="button" class="jump-btn" id="jumpBtn" aria-label="Jump to latest message">↓</button>
+          <div id="imagePreviewBar" class="image-preview-bar hidden">
+            <img id="imagePreviewThumb" alt="Staged preview" />
+            <span>Image staged (requires mmproj loaded)</span>
+            <button type="button" id="removeImageBtn">✕</button>
+          </div>
+
+          <div class="composer-card">
+            <div class="composer-input-row">
+              <span class="sparkle-icon">✦</span>
+              <textarea
+                id="promptInput"
+                rows="1"
+                placeholder="Ask me anything..."
+              ></textarea>
+            </div>
+
+            <div class="composer-toolbar">
+              <div class="toolbar-left">
+                <button type="button" class="tool-circle" id="attachImgBtn" title="Attach image">+</button>
+                <input type="file" id="imageFileInput" accept="image/*" class="hidden" />
+
+                <button type="button" class="tool-pill" id="toolsPillBtn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                  </svg>
+                  <span>Tools</span>
+                  <span class="chev">▾</span>
+                </button>
+
+                <button type="button" class="tool-pill" id="deepThinkBtn" title="Toggle Qwen 3.5 Deep Reasoning">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"></path>
+                  </svg>
+                  <span id="deepThinkLabel">Deep Think: Off</span>
+                </button>
+              </div>
+
+              <div class="toolbar-right">
+                <span class="tps-pill" id="tpsReadout">0.0 tok/s</span>
+                <div class="send-stack">
+                  <button type="button" class="send-circle" id="sendBtn" title="Send" aria-label="Send" disabled>➤</button>
+                  <button type="button" class="stop-circle" id="stopBtn" title="Stop (Esc)" aria-label="Stop">■</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Bottom Feature Cards (Shown on Welcome Screen) -->
+        <div class="feature-cards" id="featureCards">
+          <button class="feature-card" data-prompt="Write a clean, well-commented C++ implementation of Dijkstra's shortest path algorithm and analyze its time complexity.">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <h3>Code Assistant</h3>
+            <p>Accelerate development with local algorithms, debugging, and scripts.</p>
+          </button>
+
+          <button class="feature-card" data-think="true" data-prompt="Derive the time complexity recurrence for Merge Sort $T(n) = 2T(n/2) + O(n)$ step-by-step using the Master Theorem.">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <h3>Deep Math & Logic</h3>
+            <p>Solve multi-step derivations and proofs offline with Deep Think.</p>
+          </button>
+
+          <button class="feature-card" data-prompt="Create a concise, structured cheat-sheet comparing TCP and UDP with key headers, reliability, and real-world protocols.">
+            <div class="card-top">
+              <span class="card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="7" y1="9" x2="17" y2="9"></line>
+                  <line x1="7" y1="13" x2="14" y2="13"></line>
+                </svg>
+              </span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <h3>Study Architect</h3>
+            <p>Turn complex engineering topics into crisp revision notes in seconds.</p>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
